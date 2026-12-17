@@ -27,6 +27,9 @@ git clone https://github.com/NackGamerz/laundry-app.git
 cd laundry-app
 ```
 
+Memakai **PowerShell** (tulisan `PS C:\...>` di awal baris)? Baris pertama ganti dengan
+`cd $env:USERPROFILE\Documents`, dan di langkah 4 pakai `Copy-Item .env.example .env` sebagai ganti `copy`.
+
 Karena repo-nya private, Git akan membuka jendela login GitHub. Login dengan akun GitHub-mu.
 
 ## 3. Pasang paket aplikasi
@@ -106,3 +109,23 @@ HP dan laptop harus di WiFi yang sama.
 | `P1001: Can't reach database server` | PostgreSQL belum berjalan; buka aplikasi "Services", nyalakan `postgresql-x64-16` |
 | `SESSION_SECRET belum diatur` | Isi `SESSION_SECRET` di `.env` minimal 32 karakter |
 | Port 3000 sudah dipakai | Jalankan `npm run dev -- -p 3001` lalu buka http://localhost:3001 |
+| `is not a valid Win32 application` atau `Cannot find module '../lightningcss.win32-x64-msvc.node'` | File paket rusak atau tidak lengkap saat `npm install` (sering karena internet putus-putus atau antivirus). Lihat "Memasang ulang paket" di bawah |
+| `Watchpack Error ... pagefile.sys` / `swapfile.sys` / `DumpStack.log.tmp` | Hanya peringatan, aman diabaikan |
+
+### Memasang ulang paket
+
+Pastikan memakai Node.js versi **64-bit**: ketik `node -p "process.arch"`, hasilnya harus `x64`.
+Kalau hasilnya `ia32`, hapus Node.js lewat Settings > Apps lalu pasang ulang versi 64-bit dari nodejs.org.
+
+Lalu di folder proyek (PowerShell):
+
+```
+Remove-Item -Recurse -Force node_modules
+npm cache clean --force
+npm ci
+```
+
+Di Command Prompt, baris pertama diganti `rmdir /s /q node_modules`.
+Jika antivirus menampilkan peringatan saat pemasangan, izinkan folder proyek, lalu ulangi.
+Pakai koneksi internet yang stabil (WiFi lebih baik daripada hotspot HP).
+Jika masih gagal, pasang **Microsoft Visual C++ Redistributable (x64)** terbaru dari situs Microsoft, lalu ulangi `npm ci`.
