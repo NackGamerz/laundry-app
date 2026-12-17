@@ -23,6 +23,8 @@ Berikutnya: order dan status cucian, pembayaran, nota, kas shift (tahap 2); jurn
 
 ## Menjalankan di komputer sendiri
 
+Panduan langkah demi langkah untuk Windows: [docs/PANDUAN-LOCALHOST.md](docs/PANDUAN-LOCALHOST.md).
+
 Kebutuhan: Node.js 22 dan PostgreSQL 16.
 
 ```bash

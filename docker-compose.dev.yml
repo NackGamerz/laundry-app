@@ -1,0 +1,16 @@
+# Database PostgreSQL untuk mencoba aplikasi di komputer sendiri.
+# Jalankan: docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: laundry
+      POSTGRES_PASSWORD: laundry_dev
+      POSTGRES_DB: laundry
+    ports:
+      - "5432:5432"
+    volumes:
+      - laundry_db:/var/lib/postgresql/data
+volumes:
+  laundry_db:
