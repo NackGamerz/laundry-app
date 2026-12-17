@@ -1,0 +1,258 @@
+// Skema database aplikasi kasir & akuntansi laundry.
+// Uang disimpan sebagai bilangan bulat rupiah (Int). Transaksi tidak dihapus, hanya dibatalkan.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  KASIR
+  OWNER
+  ADMIN
+}
+
+enum ServiceUnit {
+  KG
+  PCS
+  PAKET
+}
+
+enum OrderStatus {
+  DITERIMA
+  DICUCI
+  DISETRIKA
+  SIAP_DIAMBIL
+  DIAMBIL
+  DIBATALKAN
+}
+
+enum PaymentMethod {
+  TUNAI
+  QRIS
+  TRANSFER
+}
+
+enum AccountType {
+  ASET
+  KEWAJIBAN
+  MODAL
+  PENDAPATAN
+  BEBAN
+}
+
+enum VoidStatus {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  username     String   @unique
+  passwordHash String
+  roles        Role[]
+  active       Boolean  @default(true)
+  failedLogins Int      @default(0)
+  lockedUntil  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders       Order[]          @relation("OrderCashier")
+  statusLogs   OrderStatusLog[]
+  payments     Payment[]
+  shifts       CashShift[]
+  expenses     Expense[]
+  voidRequests VoidRequest[]    @relation("VoidRequester")
+  voidApproved VoidRequest[]    @relation("VoidApprover")
+  auditLogs    AuditLog[]
+}
+
+model OutletSetting {
+  id          Int     @id @default(1)
+  name        String
+  address     String  @default("")
+  phone       String  @default("")
+  logoUrl     String?
+  receiptFooter String @default("Terima kasih telah mempercayakan cucian Anda kepada kami.")
+  paperWidth  Int     @default(58) // 58 atau 80 mm
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id            Int         @id @default(autoincrement())
+  name          String
+  unit          ServiceUnit
+  price         Int // rupiah per satuan
+  durationHours Int         @default(48)
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  items         OrderItem[]
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String   @unique
+  address   String   @default("")
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  number       String      @unique // nomor nota, mis. LDR-20261217-0001
+  customerId   Int
+  customer     Customer    @relation(fields: [customerId], references: [id])
+  cashierId    Int
+  cashier      User        @relation("OrderCashier", fields: [cashierId], references: [id])
+  status       OrderStatus @default(DITERIMA)
+  receivedAt   DateTime    @default(now())
+  dueAt        DateTime
+  pickedUpAt   DateTime?
+  total        Int
+  paid         Int         @default(0)
+  note         String      @default("")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  items        OrderItem[]
+  statusLogs   OrderStatusLog[]
+  payments     Payment[]
+  voidRequests VoidRequest[]
+
+  @@index([status])
+  @@index([receivedAt])
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  serviceId Int
+  service   Service @relation(fields: [serviceId], references: [id])
+  name      String // disalin dari layanan saat order dibuat
+  unit      ServiceUnit
+  quantity  Decimal @db.Decimal(10, 2)
+  unitPrice Int
+  subtotal  Int
+}
+
+model OrderStatusLog {
+  id         Int          @id @default(autoincrement())
+  orderId    Int
+  order      Order        @relation(fields: [orderId], references: [id])
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  userId     Int
+  user       User         @relation(fields: [userId], references: [id])
+  createdAt  DateTime     @default(now())
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  orderId   Int
+  order     Order         @relation(fields: [orderId], references: [id])
+  amount    Int
+  method    PaymentMethod
+  userId    Int
+  user      User          @relation(fields: [userId], references: [id])
+  shiftId   Int?
+  shift     CashShift?    @relation(fields: [shiftId], references: [id])
+  createdAt DateTime      @default(now())
+}
+
+model CashShift {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  user         User      @relation(fields: [userId], references: [id])
+  openedAt     DateTime  @default(now())
+  closedAt     DateTime?
+  openingCash  Int
+  expectedCash Int?
+  countedCash  Int?
+  difference   Int?
+  payments     Payment[]
+  expenses     Expense[]
+}
+
+model Expense {
+  id          Int           @id @default(autoincrement())
+  accountId   Int
+  account     Account       @relation(fields: [accountId], references: [id])
+  amount      Int
+  description String        @default("")
+  method      PaymentMethod @default(TUNAI)
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id])
+  shiftId     Int?
+  shift       CashShift?    @relation(fields: [shiftId], references: [id])
+  date        DateTime      @default(now())
+  createdAt   DateTime      @default(now())
+}
+
+model Account {
+  id       Int           @id @default(autoincrement())
+  code     String        @unique
+  name     String
+  type     AccountType
+  lines    JournalLine[]
+  expenses Expense[]
+}
+
+model JournalEntry {
+  id        Int           @id @default(autoincrement())
+  date      DateTime      @default(now())
+  reference String // mis. "order:12", "payment:30", "expense:4"
+  memo      String        @default("")
+  createdAt DateTime      @default(now())
+  lines     JournalLine[]
+
+  @@index([reference])
+}
+
+model JournalLine {
+  id        Int          @id @default(autoincrement())
+  entryId   Int
+  entry     JournalEntry @relation(fields: [entryId], references: [id])
+  accountId Int
+  account   Account      @relation(fields: [accountId], references: [id])
+  debit     Int          @default(0)
+  credit    Int          @default(0)
+}
+
+model VoidRequest {
+  id           Int        @id @default(autoincrement())
+  orderId      Int
+  order        Order      @relation(fields: [orderId], references: [id])
+  reason       String
+  requestedBy  Int
+  requester    User       @relation("VoidRequester", fields: [requestedBy], references: [id])
+  approvedBy   Int?
+  approver     User?      @relation("VoidApprover", fields: [approvedBy], references: [id])
+  status       VoidStatus @default(MENUNGGU)
+  createdAt    DateTime   @default(now())
+  decidedAt    DateTime?
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
