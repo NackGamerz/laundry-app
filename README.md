@@ -19,7 +19,17 @@ Tahap 1 (fondasi) selesai:
 - Ganti password sendiri
 - Log aktivitas untuk setiap perubahan data
 
-Berikutnya: order dan status cucian, pembayaran, nota, kas shift (tahap 2); jurnal otomatis dan laporan (tahap 3); pemasangan di VPS (tahap 4).
+Tahap 2 (order dan kasir) selesai:
+
+- Buka/tutup kas shift dengan hitung selisih kas (kasir wajib buka shift sebelum bertransaksi)
+- Order baru: cari atau tambah pelanggan, beberapa layanan, catatan, DP/lunas (tunai, QRIS, transfer)
+- Daftar order dengan filter (dalam proses, siap diambil, belum lunas, dll.) dan pencarian
+- Ubah status cucian; cucian hanya bisa diserahkan setelah lunas
+- Nota cetak 58/80 mm dan nota/pemberitahuan lewat WhatsApp
+- Pembatalan: kasir mengajukan, owner menyetujui; uang yang sudah dibayar dicatat dikembalikan
+- Jurnal otomatis untuk order, pembayaran, pembatalan, dan selisih kas
+
+Berikutnya: pengeluaran dan laporan laba rugi, arus kas, neraca (tahap 3); pemasangan di VPS (tahap 4).
 
 ## Menjalankan di komputer sendiri
 
