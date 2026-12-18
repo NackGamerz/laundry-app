@@ -35,6 +35,7 @@ Tahap 3 (pengeluaran dan laporan) selesai:
 - Setoran modal dan prive owner
 - Laporan (owner): laba rugi, arus kas, neraca, piutang pelanggan, penjualan harian
 - Unduh jurnal umum ke CSV (langsung terbuka di Excel)
+- Laporan PDF: per laporan atau semua laporan sekaligus (A4, dengan logo), lewat "Simpan sebagai PDF" di jendela cetak
 - Log aktivitas untuk owner dan admin
 
 Saat pertama memakai aplikasi, catat uang yang sudah ada di laci dan rekening usaha sebagai **setoran modal** (menu Pengeluaran) agar saldo kas di laporan benar.
