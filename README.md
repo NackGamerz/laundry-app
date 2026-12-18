@@ -29,7 +29,17 @@ Tahap 2 (order dan kasir) selesai:
 - Pembatalan: kasir mengajukan, owner menyetujui; uang yang sudah dibayar dicatat dikembalikan
 - Jurnal otomatis untuk order, pembayaran, pembatalan, dan selisih kas
 
-Berikutnya: pengeluaran dan laporan laba rugi, arus kas, neraca (tahap 3); pemasangan di VPS (tahap 4).
+Tahap 3 (pengeluaran dan laporan) selesai:
+
+- Pengeluaran per kategori; kasir mencatat kas kecil tunai dari laci, owner semua metode dan bisa tanggal mundur atau membatalkan
+- Setoran modal dan prive owner
+- Laporan (owner): laba rugi, arus kas, neraca, piutang pelanggan, penjualan harian
+- Unduh jurnal umum ke CSV (langsung terbuka di Excel)
+- Log aktivitas untuk owner dan admin
+
+Saat pertama memakai aplikasi, catat uang yang sudah ada di laci dan rekening usaha sebagai **setoran modal** (menu Pengeluaran) agar saldo kas di laporan benar.
+
+Berikutnya: pemasangan di VPS (tahap 4).
 
 ## Menjalankan di komputer sendiri
 

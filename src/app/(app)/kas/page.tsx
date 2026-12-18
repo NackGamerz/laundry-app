@@ -10,13 +10,19 @@ export default async function CashPage() {
   const shift = await getOpenShift(user.id);
   const isOwner = hasRole(user, ["OWNER"]);
 
-  let summary: { tunai: number; nonTunai: number; expected: number } | null = null;
+  let summary: { tunai: number; nonTunai: number; expense: number; expected: number } | null = null;
   if (shift) {
-    const [tunai, nonTunai] = await Promise.all([
+    const [tunai, nonTunai, expense] = await Promise.all([
       prisma.payment.aggregate({ where: { shiftId: shift.id, method: "TUNAI" }, _sum: { amount: true } }),
       prisma.payment.aggregate({ where: { shiftId: shift.id, method: { not: "TUNAI" } }, _sum: { amount: true } }),
+      prisma.expense.aggregate({ where: { shiftId: shift.id, method: "TUNAI" }, _sum: { amount: true } }),
     ]);
-    summary = { tunai: tunai._sum.amount ?? 0, nonTunai: nonTunai._sum.amount ?? 0, expected: await expectedCash(shift.id) };
+    summary = {
+      tunai: tunai._sum.amount ?? 0,
+      nonTunai: nonTunai._sum.amount ?? 0,
+      expense: expense._sum.amount ?? 0,
+      expected: await expectedCash(shift.id),
+    };
   }
 
   const history = await prisma.cashShift.findMany({
@@ -36,7 +42,8 @@ export default async function CashPage() {
             <p className="font-semibold">Shift terbuka sejak {fmtDateTime(shift.openedAt)}</p>
             <p>Saldo awal: {rupiah(shift.openingCash)}</p>
             <p>Pembayaran tunai: {rupiah(summary.tunai)}</p>
-            <p>Pembayaran QRIS/transfer: {rupiah(summary.nonTunai)}</p>
+            <p>Pengeluaran tunai dari laci: −{rupiah(summary.expense)}</p>
+            <p>Pembayaran QRIS/transfer (tidak masuk laci): {rupiah(summary.nonTunai)}</p>
             <p className="pt-1 text-base font-semibold">Kas seharusnya di laci: {rupiah(summary.expected)}</p>
           </div>
           <CloseShiftForm />

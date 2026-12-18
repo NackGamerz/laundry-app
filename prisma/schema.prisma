@@ -197,6 +197,8 @@ model Expense {
   shift       CashShift?    @relation(fields: [shiftId], references: [id])
   date        DateTime      @default(now())
   createdAt   DateTime      @default(now())
+  voidedAt    DateTime?
+  voidedBy    Int?
 }
 
 model Account {

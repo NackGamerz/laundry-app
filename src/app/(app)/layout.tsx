@@ -20,7 +20,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <nav className="flex flex-wrap gap-3 text-sm">
             {isStaff && <Link href="/order" className="font-medium">Order</Link>}
             {isStaff && <Link href="/kas">Kas</Link>}
+            {isStaff && <Link href="/pengeluaran">Pengeluaran</Link>}
             {isStaff && <Link href="/pelanggan">Pelanggan</Link>}
+            {isOwner && <Link href="/laporan">Laporan</Link>}
             {isOwner && (
               <Link href="/persetujuan">
                 Persetujuan{pendingVoids > 0 && <span className="ml-1 rounded-full bg-red-600 px-1.5 text-xs text-white">{pendingVoids}</span>}
@@ -29,6 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             {canEditServices ? <Link href="/layanan">Layanan</Link> : isStaff && <Link href="/layanan">Daftar harga</Link>}
             {isAdmin && <Link href="/admin/pengguna">Pengguna</Link>}
             {isAdmin && <Link href="/admin/pengaturan">Pengaturan</Link>}
+            {(isOwner || isAdmin) && <Link href="/log">Log</Link>}
             <Link href="/akun">Akun</Link>
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm">
