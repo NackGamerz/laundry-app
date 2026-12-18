@@ -57,7 +57,7 @@ export function NewOrderForm({ services, customers }: { services: Svc[]; custome
       <section className="card space-y-2">
         <h2 className="font-semibold">Pelanggan</h2>
         {customer && !isNew ? (
-          <div className="flex items-center justify-between rounded-md bg-blue-50 p-2 text-sm">
+          <div className="flex items-center justify-between rounded-md bg-brand-50 p-2 text-sm">
             <span><b>{customer.name}</b> · {customer.phone}</span>
             <button type="button" className="btn-secondary" onClick={() => setCustomer(null)}>Ganti</button>
           </div>

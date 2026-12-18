@@ -36,8 +36,8 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
     <div className="space-y-4">
       {baru && <p className="rounded-md bg-green-50 p-3 text-sm text-green-800">Order tersimpan. Cetak nota atau kirim lewat WhatsApp.</p>}
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/order" className="text-sm text-blue-700">← Order</Link>
-        <h1 className="text-xl font-semibold">{order.number}</h1>
+        <Link href="/order" className="text-sm text-brand-700">← Order</Link>
+        <h1 className="page-title">{order.number}</h1>
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLOR[order.status]}`}>{STATUS_LABEL[order.status]}</span>
       </div>
 

@@ -24,7 +24,7 @@ export default async function ExpensesPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Pengeluaran</h1>
+      <h1 className="page-title">Pengeluaran</h1>
       <div className={`grid gap-4 ${isOwner ? "lg:grid-cols-2" : ""}`}>
         <ExpenseForm accounts={accounts} isOwner={isOwner} />
         {isOwner && <CapitalForm />}

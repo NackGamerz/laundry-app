@@ -36,12 +36,12 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Order</h1>
+        <h1 className="page-title">Order</h1>
         <Link href="/order/baru" className="btn">+ Order baru</Link>
       </div>
       <div className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
-          <Link key={f.key} href={`/order?f=${f.key}${q ? `&q=${encodeURIComponent(q)}` : ""}`} className={`rounded-full px-3 py-1 text-sm ${f.key === filter.key ? "bg-blue-700 text-white" : "bg-white border border-slate-300"}`}>
+          <Link key={f.key} href={`/order?f=${f.key}${q ? `&q=${encodeURIComponent(q)}` : ""}`} className={f.key === filter.key ? "chip-active" : "chip"}>
             {f.label}
           </Link>
         ))}

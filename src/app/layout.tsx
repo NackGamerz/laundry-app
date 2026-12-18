@@ -2,13 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kasir Laundry",
-  description: "Aplikasi kasir dan akuntansi laundry",
+  title: "FreshPol Laundry",
+  description: "Kasir dan pembukuan FreshPol Laundry",
+  icons: { apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "FreshPol", statusBarStyle: "default" },
   manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1d4ed8",
+  themeColor: "#0384b4",
   width: "device-width",
   initialScale: 1,
 };
@@ -16,7 +18,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body className="antialiased bg-slate-50 text-slate-900">{children}</body>
+      <body className="antialiased text-slate-900">{children}</body>
     </html>
   );
 }

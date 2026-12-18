@@ -13,7 +13,7 @@ export default async function ServicesPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">{canEdit ? "Layanan dan harga" : "Daftar harga"}</h1>
+      <h1 className="page-title">{canEdit ? "Layanan dan harga" : "Daftar harga"}</h1>
       {canEdit ? (
         <>
           <NewServiceForm />

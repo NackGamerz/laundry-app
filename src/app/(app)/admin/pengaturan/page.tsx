@@ -7,7 +7,7 @@ export default async function SettingsPage() {
   const s = await prisma.outletSetting.findUnique({ where: { id: 1 } });
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Pengaturan outlet</h1>
+      <h1 className="page-title">Pengaturan outlet</h1>
       <SettingsForm s={s} />
     </div>
   );

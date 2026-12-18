@@ -24,12 +24,12 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Laporan</h1>
+        <h1 className="page-title">Laporan</h1>
         <a href={`/laporan/jurnal.csv?dari=${fromStr}&sampai=${toStr}`} className="btn-secondary">Unduh jurnal (CSV/Excel)</a>
       </div>
       <div className="flex flex-wrap gap-2">
         {TABS.map((t) => (
-          <Link key={t.key} href={q(t.key)} className={`rounded-full px-3 py-1 text-sm ${t.key === tab ? "bg-blue-700 text-white" : "border border-slate-300 bg-white"}`}>{t.label}</Link>
+          <Link key={t.key} href={q(t.key)} className={t.key === tab ? "chip-active" : "chip"}>{t.label}</Link>
         ))}
       </div>
       {tab !== "piutang" && (
@@ -91,7 +91,7 @@ async function CashFlowView({ period }: { period: { from: Date; to: Date } }) {
       <p className="mt-3 font-semibold">Uang keluar</p>
       {r.outflow.map((x) => <Row key={x.name} name={accLabel(x.name)} amount={x.amount} indent negative />)}
       <Row name="Total keluar" amount={r.totalOut} bold negative />
-      <div className="mt-3 flex justify-between rounded-md bg-blue-50 p-2 text-base font-semibold text-blue-900">
+      <div className="mt-3 flex justify-between rounded-md bg-brand-50 p-2 text-base font-semibold text-brand-900">
         <span>Saldo akhir kas dan bank</span><span>{rupiah(r.closing)}</span>
       </div>
     </div>
@@ -137,7 +137,7 @@ async function ReceivablesView() {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} className="border-t border-slate-100">
-              <td className="py-1"><Link className="text-blue-700" href={`/order/${r.id}`}>{r.number}</Link></td>
+              <td className="py-1"><Link className="text-brand-700" href={`/order/${r.id}`}>{r.number}</Link></td>
               <td>{r.customer.name}</td>
               <td>{r.status === "SIAP_DIAMBIL" ? "Siap diambil" : r.status === "DIAMBIL" ? "Sudah diambil" : "Diproses"}</td>
               <td className={`text-right ${r.ageDays > 14 ? "text-red-600" : ""}`}>{r.ageDays} hari</td>

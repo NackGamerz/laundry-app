@@ -34,7 +34,7 @@ export default async function CashPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Kas shift</h1>
+      <h1 className="page-title">Kas shift</h1>
       {!shift && <OpenShiftForm />}
       {shift && summary && (
         <div className="grid gap-4 sm:grid-cols-2">

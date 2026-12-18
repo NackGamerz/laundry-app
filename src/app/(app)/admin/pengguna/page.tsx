@@ -10,7 +10,7 @@ export default async function UsersPage() {
   });
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Pengguna</h1>
+      <h1 className="page-title">Pengguna</h1>
       <NewUserForm />
       <div className="card">{users.map((u) => <EditUserRow key={u.id} u={u} />)}</div>
     </div>

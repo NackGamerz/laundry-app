@@ -22,7 +22,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Pelanggan</h1>
+      <h1 className="page-title">Pelanggan</h1>
       <div className="card">
         <p className="mb-2 text-sm font-medium">Pelanggan baru</p>
         <CustomerForm />

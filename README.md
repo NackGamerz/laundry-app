@@ -1,4 +1,4 @@
-# Kasir Laundry
+# FreshPol Laundry
 
 Aplikasi kasir dan akuntansi untuk satu outlet laundry, dipasang di VPS pribadi.
 Satu aplikasi web (bisa di-install sebagai PWA) dengan tiga role: **kasir**, **owner**, dan **admin**.
@@ -38,6 +38,8 @@ Tahap 3 (pengeluaran dan laporan) selesai:
 - Log aktivitas untuk owner dan admin
 
 Saat pertama memakai aplikasi, catat uang yang sudah ada di laci dan rekening usaha sebagai **setoran modal** (menu Pengeluaran) agar saldo kas di laporan benar.
+
+Tampilan: tema warna dan logo FreshPol, menu samping di PC, menu bawah di HP, ikon aplikasi untuk dipasang di layar utama HP, dan logo hitam-putih di nota thermal.
 
 Berikutnya: pemasangan di VPS (tahap 4).
 

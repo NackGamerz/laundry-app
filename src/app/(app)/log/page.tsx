@@ -15,7 +15,7 @@ export default async function LogPage({ searchParams }: { searchParams: Promise<
   });
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Log aktivitas</h1>
+      <h1 className="page-title">Log aktivitas</h1>
       <div className="card overflow-x-auto text-sm">
         <table className="w-full">
           <thead className="text-left text-slate-500"><tr><th className="py-1">Waktu</th><th>Pengguna</th><th>Aksi</th><th>Data</th></tr></thead>

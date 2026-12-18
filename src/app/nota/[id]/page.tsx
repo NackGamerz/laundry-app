@@ -32,7 +32,9 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
         style={{ width: `${width}mm`, fontSize: width === 80 ? "12px" : "10.5px" }}
       >
         <div className="text-center">
-          <p className="text-[1.25em] font-bold">{outlet?.name ?? "Laundry"}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-nota.png" alt={outlet?.name ?? "FreshPol"} className="mx-auto mb-1" style={{ width: width === 80 ? "52mm" : "40mm" }} />
+          {outlet?.name && !/freshpol/i.test(outlet.name) && <p className="text-[1.25em] font-bold">{outlet.name}</p>}
           {outlet?.address && <p>{outlet.address}</p>}
           {outlet?.phone && <p>{outlet.phone}</p>}
         </div>

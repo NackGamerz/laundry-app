@@ -21,7 +21,7 @@ export default async function NewOrderPage() {
   ]);
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Order baru</h1>
+      <h1 className="page-title">Order baru</h1>
       <NewOrderForm services={services} customers={customers} />
     </div>
   );

@@ -50,7 +50,7 @@ async function main() {
   await prisma.outletSetting.upsert({
     where: { id: 1 },
     update: {},
-    create: { id: 1, name: "Laundry Pak Ebit", address: "", phone: "" },
+    create: { id: 1, name: "FreshPol", address: "", phone: "", receiptFooter: "Laundry Andalan Kamu. Terima kasih!" },
   });
 
   if ((await prisma.service.count()) === 0) {
