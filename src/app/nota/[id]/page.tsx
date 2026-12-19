@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { rupiah, UNIT_LABEL } from "@/lib/format";
+import { qtyText, rupiah } from "@/lib/format";
 import { METHOD_LABEL, STATUS_LABEL } from "@/lib/orders";
 import { fmtDateTime } from "@/lib/time";
 import { PrintButton } from "./print-button";
@@ -48,7 +48,7 @@ export default async function Receipt({ params }: { params: Promise<{ id: string
         {o.items.map((i) => (
           <div key={i.id}>
             <p>{i.name}</p>
-            <Row l={`${Number(i.quantity)} ${UNIT_LABEL[i.unit]} x ${rupiah(i.unitPrice)}`} r={rupiah(i.subtotal)} />
+            <Row l={`${qtyText(i)} x ${rupiah(i.unitPrice)}`} r={rupiah(i.subtotal)} />
           </div>
         ))}
         <Hr />

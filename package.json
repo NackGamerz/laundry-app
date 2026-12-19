@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "setup": "prisma migrate deploy && prisma db seed"
+    "setup": "prisma migrate deploy && prisma db seed",
+    "harga:freshpol": "tsx prisma/pasang-harga.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

@@ -1,4 +1,4 @@
-import { rupiah, UNIT_LABEL } from "./format";
+import { qtyText, rupiah } from "./format";
 import { fmtDateTime } from "./time";
 import { STATUS_LABEL } from "./orders";
 import type { Customer, Order, OrderItem, OutletSetting } from "@prisma/client";
@@ -17,7 +17,7 @@ export function receiptText(o: FullOrder, outlet: OutletSetting | null, trackUrl
     `Masuk: ${fmtDateTime(o.receivedAt)}`,
     `Estimasi selesai: ${fmtDateTime(o.dueAt)}`,
     "",
-    ...o.items.map((i) => `- ${i.name} ${Number(i.quantity)} ${UNIT_LABEL[i.unit]} x ${rupiah(i.unitPrice)} = ${rupiah(i.subtotal)}`),
+    ...o.items.map((i) => `- ${i.name} ${qtyText(i)} x ${rupiah(i.unitPrice)} = ${rupiah(i.subtotal)}`),
     "",
     `Total: ${rupiah(o.total)}`,
     `Dibayar: ${rupiah(o.paid)}`,

@@ -68,7 +68,9 @@ export async function createOrder(_prev: FormState, form: FormData): Promise<For
   const lines = d.items.map((i) => {
     const svc = services.find((x) => x.id === i.serviceId)!;
     const qty = Math.round(i.quantity * 100) / 100;
-    return { svc, qty, subtotal: Math.round(qty * svc.price) };
+    // Aturan minimal: di bawah minimal layanan, ditagih sebesar minimal (mis. 2 kg dihitung 3 kg).
+    const billed = Math.max(qty, Number(svc.minQuantity));
+    return { svc, qty, billed, subtotal: Math.round(billed * svc.price) };
   });
   const total = lines.reduce((a, l) => a + l.subtotal, 0);
   if (d.dp > total) return { error: "DP tidak boleh melebihi total" };
@@ -100,6 +102,7 @@ export async function createOrder(_prev: FormState, form: FormData): Promise<For
               name: l.svc.name,
               unit: l.svc.unit,
               quantity: new Prisma.Decimal(l.qty),
+              billedQuantity: l.billed > l.qty ? new Prisma.Decimal(l.billed) : null,
               unitPrice: l.svc.price,
               subtotal: l.subtotal,
             })),

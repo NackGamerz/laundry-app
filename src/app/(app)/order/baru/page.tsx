@@ -16,13 +16,13 @@ export default async function NewOrderPage() {
     );
   }
   const [services, customers] = await Promise.all([
-    prisma.service.findMany({ where: { active: true }, orderBy: { name: "asc" }, select: { id: true, name: true, unit: true, price: true, durationHours: true } }),
+    prisma.service.findMany({ where: { active: true }, orderBy: { id: "asc" }, select: { id: true, name: true, unit: true, price: true, durationHours: true, minQuantity: true } }),
     prisma.customer.findMany({ orderBy: { updatedAt: "desc" }, take: 2000, select: { id: true, name: true, phone: true } }),
   ]);
   return (
     <div className="space-y-4">
       <h1 className="page-title">Order baru</h1>
-      <NewOrderForm services={services} customers={customers} />
+      <NewOrderForm services={services.map((s) => ({ ...s, minQuantity: Number(s.minQuantity) }))} customers={customers} />
     </div>
   );
 }

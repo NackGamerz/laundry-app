@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser, hasRole } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { rupiah, UNIT_LABEL } from "@/lib/format";
+import { qtyText, rupiah } from "@/lib/format";
 import { METHOD_LABEL, nextStatuses, STATUS_COLOR, STATUS_LABEL } from "@/lib/orders";
 import { fmtDateTime } from "@/lib/time";
 import { readyText, receiptText, waLink } from "@/lib/whatsapp";
@@ -60,7 +60,7 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
         <div className="card text-sm">
           {order.items.map((i) => (
             <div key={i.id} className="flex justify-between py-0.5">
-              <span>{i.name} · {Number(i.quantity)} {UNIT_LABEL[i.unit]} × {rupiah(i.unitPrice)}</span>
+              <span>{i.name} · {qtyText(i)} × {rupiah(i.unitPrice)}</span>
               <span>{rupiah(i.subtotal)}</span>
             </div>
           ))}

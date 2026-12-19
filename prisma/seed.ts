@@ -1,7 +1,8 @@
 // Data awal: akun default, pengaturan outlet, daftar akun akuntansi, dan contoh layanan.
-// Harga layanan di sini hanya contoh; ubah lewat menu Admin > Layanan.
-import { PrismaClient, AccountType, ServiceUnit, Role } from "@prisma/client";
+// Harga layanan diambil dari daftar harga FreshPol (prisma/harga-freshpol.ts); ubah lewat menu Layanan.
+import { PrismaClient, AccountType, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { FRESHPOL_SERVICES } from "./harga-freshpol";
 
 const prisma = new PrismaClient();
 
@@ -28,13 +29,6 @@ const accounts: { code: string; name: string; type: AccountType }[] = [
   { code: "5-900", name: "Beban lain-lain", type: "BEBAN" },
 ];
 
-const services: { name: string; unit: ServiceUnit; price: number; durationHours: number }[] = [
-  { name: "Cuci setrika (contoh)", unit: "KG", price: 7000, durationHours: 48 },
-  { name: "Cuci kering lipat (contoh)", unit: "KG", price: 5000, durationHours: 48 },
-  { name: "Setrika saja (contoh)", unit: "KG", price: 4000, durationHours: 24 },
-  { name: "Ekspres cuci setrika (contoh)", unit: "KG", price: 12000, durationHours: 6 },
-  { name: "Bed cover (contoh)", unit: "PCS", price: 25000, durationHours: 72 },
-];
 
 const users: { name: string; username: string; roles: Role[]; password: string }[] = [
   { name: "Admin", username: "admin", roles: ["ADMIN"], password: process.env.SEED_ADMIN_PASSWORD ?? "admin123" },
@@ -54,7 +48,7 @@ async function main() {
   });
 
   if ((await prisma.service.count()) === 0) {
-    await prisma.service.createMany({ data: services });
+    await prisma.service.createMany({ data: FRESHPOL_SERVICES });
   }
 
   for (const u of users) {

@@ -4,7 +4,7 @@ import { useActionState, useMemo, useState } from "react";
 import type { ServiceUnit } from "@prisma/client";
 import { createOrder, type FormState } from "../actions";
 
-type Svc = { id: number; name: string; unit: ServiceUnit; price: number; durationHours: number };
+type Svc = { id: number; name: string; unit: ServiceUnit; price: number; durationHours: number; minQuantity: number };
 type Cust = { id: number; name: string; phone: string };
 type Line = { serviceId: number; quantity: string };
 
@@ -33,7 +33,8 @@ export function NewOrderForm({ services, customers }: { services: Svc[]; custome
   const priced = lines.map((l) => {
     const svc = services.find((s) => s.id === Number(l.serviceId));
     const qty = Number(l.quantity.replace(",", ".")) || 0;
-    return { svc, qty, subtotal: svc ? Math.round(qty * svc.price) : 0 };
+    const billed = svc && qty > 0 ? Math.max(qty, svc.minQuantity) : qty;
+    return { svc, qty, billed, subtotal: svc ? Math.round(billed * svc.price) : 0 };
   });
   const total = priced.reduce((a, p) => a + p.subtotal, 0);
   const dpNum = Number(dp) || 0;
@@ -90,9 +91,10 @@ export function NewOrderForm({ services, customers }: { services: Svc[]; custome
         {lines.map((l, i) => {
           const p = priced[i];
           return (
-            <div key={i} className="grid grid-cols-[1fr_6rem_auto] items-center gap-2 sm:grid-cols-[1fr_7rem_8rem_auto]">
+            <div key={i} className="space-y-1">
+            <div className="grid grid-cols-[1fr_6rem_auto] items-center gap-2 sm:grid-cols-[1fr_7rem_8rem_auto]">
               <select className="input" value={l.serviceId} onChange={(e) => setLine(i, { serviceId: Number(e.target.value) })}>
-                {services.map((s) => <option key={s.id} value={s.id}>{s.name} ({rp(s.price)}/{unitLabel[s.unit]})</option>)}
+                {services.map((s) => <option key={s.id} value={s.id}>{s.name} ({rp(s.price)}/{unitLabel[s.unit]}{s.minQuantity > 0 ? `, min ${s.minQuantity} ${unitLabel[s.unit]}` : ""})</option>)}
               </select>
               <div className="flex items-center gap-1">
                 <input className="input" inputMode="decimal" placeholder="0" value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} />
@@ -100,6 +102,10 @@ export function NewOrderForm({ services, customers }: { services: Svc[]; custome
               </div>
               <span className="hidden text-right text-sm sm:block">{rp(p.subtotal)}</span>
               <button type="button" className="btn-secondary" disabled={lines.length === 1} onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))} aria-label="Hapus baris">✕</button>
+            </div>
+            {p.svc && p.billed > p.qty && (
+              <p className="text-xs text-amber-700">Di bawah minimal: ditagih {p.billed} {unitLabel[p.svc.unit]} = {rp(p.subtotal)}</p>
+            )}
             </div>
           );
         })}

@@ -62,7 +62,7 @@ Akun awal dari seed: `admin`, `owner`, `kasir1`. Password default ada di `prisma
 (atau atur lewat `SEED_ADMIN_PASSWORD`, `SEED_OWNER_PASSWORD`, `SEED_KASIR_PASSWORD` sebelum seed).
 **Ganti semua password default segera setelah login pertama.**
 
-Harga layanan dari seed hanya contoh; ubah di menu Layanan.
+Daftar harga FreshPol sudah terpasang dari seed (`prisma/harga-freshpol.ts`). Database lama yang masih berisi layanan contoh: jalankan `npm run harga:freshpol`. Ubah harga kapan saja di menu Layanan.
 
 ## Struktur
 

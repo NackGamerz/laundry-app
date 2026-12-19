@@ -11,6 +11,7 @@ const serviceSchema = z.object({
   unit: z.enum(["KG", "PCS", "PAKET"]),
   price: z.coerce.number().int().min(0, "Harga tidak boleh negatif"),
   durationHours: z.coerce.number().int().min(1).max(720),
+  minQuantity: z.coerce.number().min(0).max(100).default(0),
 });
 
 export type FormState = { error?: string; ok?: boolean };
