@@ -42,6 +42,8 @@ Saat pertama memakai aplikasi, catat uang yang sudah ada di laci dan rekening us
 
 Tampilan: tema warna dan logo FreshPol, menu samping di PC, menu bawah di HP, ikon aplikasi untuk dipasang di layar utama HP, dan logo hitam-putih di nota thermal.
 
+Uji coba di laptop outlet (jalan otomatis, backup harian): [docs/PANDUAN-LAPTOP-OUTLET.md](docs/PANDUAN-LAPTOP-OUTLET.md).
+
 Berikutnya: pemasangan di VPS (tahap 4).
 
 ## Menjalankan di komputer sendiri

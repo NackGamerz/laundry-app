@@ -20,6 +20,10 @@
 # production
 /build
 
+# log server lokal
+/logs/
+/*.lama/
+
 # misc
 .DS_Store
 *.pem

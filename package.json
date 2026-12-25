@@ -10,7 +10,9 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "setup": "prisma migrate deploy && prisma db seed",
-    "harga:freshpol": "tsx prisma/pasang-harga.ts"
+    "harga:freshpol": "tsx prisma/pasang-harga.ts",
+    "backup": "node scripts/backup.mjs",
+    "pulihkan": "node scripts/pulihkan.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
