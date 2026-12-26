@@ -1,0 +1,6 @@
+# Sertifikat HTTPS dibuat dan diperpanjang otomatis oleh Caddy.
+{$ALAMAT} {
+	encode gzip
+	header Strict-Transport-Security "max-age=2592000"
+	reverse_proxy app:3000
+}

@@ -42,7 +42,7 @@ Saat pertama memakai aplikasi, catat uang yang sudah ada di laci dan rekening us
 
 Tampilan: tema warna dan logo FreshPol, menu samping di PC, menu bawah di HP, ikon aplikasi untuk dipasang di layar utama HP, dan logo hitam-putih di nota thermal.
 
-Berikutnya: pemasangan di VPS (tahap 4).
+Tahap 4 (VPS): `docker-compose.yml` dan skrip di `deploy/` memasang aplikasi, PostgreSQL 18, HTTPS otomatis, dan backup harian. Panduan memindahkan aplikasi dan data dari laptop: [docs/PANDUAN-VPS.md](docs/PANDUAN-VPS.md).
 
 ## Menjalankan di komputer sendiri
 
