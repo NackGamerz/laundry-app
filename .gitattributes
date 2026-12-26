@@ -1,0 +1,5 @@
+# File ini dijalankan di Linux, jadi baris barunya harus LF walau di-clone di Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+deploy/** text eol=lf

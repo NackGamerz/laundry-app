@@ -1,0 +1,56 @@
+# Susunan server di VPS. Dipasang lewat deploy/pasang.sh, yang juga membuat file .env.
+# Hanya Caddy (port 80 dan 443) yang bisa dihubungi dari internet; database tidak dibuka ke luar.
+name: freshpol
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: laundry
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?jalankan deploy/pasang.sh dulu}
+      POSTGRES_DB: laundry
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # Lewat TCP, karena saat inisialisasi pertama PostgreSQL hanya melayani soket lokal.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "laundry", "-d", "laundry"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  app:
+    build: .
+    image: freshpol-app
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://laundry:${DB_PASSWORD}@db:5432/laundry
+      SESSION_SECRET: ${SESSION_SECRET:?jalankan deploy/pasang.sh dulu}
+      TZ: Asia/Jakarta
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    logging: *logging
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      ALAMAT: ${ALAMAT:?jalankan deploy/pasang.sh dulu}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    logging: *logging
+
+volumes:
+  db:
+  caddy:
